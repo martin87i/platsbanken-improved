@@ -168,6 +168,7 @@
       text-align: left !important;
     }
     .pb-search-results, .pb-search-result-list { display:block; margin:0 !important; }
+    html:not(.pb-mobile) body{ padding-left:12px !important; }
 
     .card-container{
       width:34vw !important; max-width:34vw !important;
@@ -231,8 +232,8 @@
 
     /* Höger förhandsvisningspanel – full höjd, täcker inte sidfoten */
     #pb-preview{
-      position:fixed; top:0; left:34vw; right:0; bottom:0; background:#fff;
-      border-left:1px solid #ccc; box-shadow:-4px 0 18px rgba(0,0,0,.15);
+      position:fixed; top:0; left:calc(34vw + 24px); right:0; bottom:0; background:#fff;
+      border-left:1px solid #ccc; box-shadow:none;
       z-index:1000000; display:none; flex-direction:column;
     }
     #pb-preview.pb-open{ display:flex; }
@@ -254,7 +255,7 @@
     html.pb-panel-open .cdk-overlay-container{ z-index:1000002 !important; }
     html.pb-silent .cdk-overlay-container{ visibility:hidden !important; }
     /* Dialogerna (Sökningar/Sparade) visas över högerpanelen, med sin ursprungliga bredd */
-    html.pb-panel-open .cdk-global-overlay-wrapper, html.pb-panel-open .cdk-overlay-backdrop{ left:34vw !important; width:auto !important; right:0 !important; }
+    html.pb-panel-open .cdk-global-overlay-wrapper, html.pb-panel-open .cdk-overlay-backdrop{ left:calc(34vw + 24px) !important; width:auto !important; right:0 !important; }
     /* Dialogbredd: 40 % av högerfönstret (66vw) */
     html.pb-panel-open .cdk-overlay-pane{ width:calc(66vw * 0.4) !important; max-width:none !important; }
     #pb-preview .title{ font-size:13px; color:#555; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 8px 8px; min-width:0; }
@@ -272,7 +273,7 @@
     header, header .sv-template-portlet, header .sv-script-portlet, header nav.header-nav, header .header-nav .container{ height:auto !important; min-height:69px !important; }
     header .functions-nav{ flex-wrap:wrap !important; justify-content:flex-start !important; margin-left:0 !important; width:100% !important; }
     /* Menyn som öppnas med Meny ser ut som vanligt men använder högerfönstrets vänsterkant som skärmens högerkant */
-    nav.main-menu__wrapper{ right:66vw !important; }
+    html:not(.pb-mobile) nav.main-menu__wrapper{ right:66vw !important; }
     /* Välkomstvy när ingen annons visas */
     #pb-welcome{ display:none; position:relative; flex:1 1 auto; min-height:0; overflow-y:auto; background:#fff; padding:0 24px 40px; }
     #pb-preview[data-tab="ad"][data-ad="none"] #pb-welcome{ display:block; }
@@ -373,6 +374,45 @@
     #pb-tagask .pbt-f{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:10px; }
   `;
   document.documentElement.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
+  // Mobilläge (smal skärm): tre flikar överst, en vy i taget. Skrivbordsläget är oförändrat.
+  const mcss = `
+    #pb-mtabs{ display:none; }
+    html.pb-mobile body{ padding-top:46px !important; }
+    html.pb-mobile #pb-mtabs{ position:fixed; top:0; left:0; right:0; height:46px; box-sizing:border-box; z-index:1000003; display:flex; align-items:flex-end; gap:4px; padding:6px 12px 0; background:#f4f5f7; border-bottom:1px solid #d9dce1; }
+    #pb-mtabs button{ flex:1 1 0; min-width:0; background:#e4e7ec; color:#333; border:1px solid #d9dce1; border-bottom:0; border-radius:8px 8px 0 0; padding:8px 4px; font-family:inherit; font-size:14px; font-weight:600; line-height:1.2; cursor:pointer; margin-bottom:-1px; -webkit-tap-highlight-color:transparent; }
+    #pb-mtabs button:hover{ background:#eef0f3; }
+    #pb-mtabs button.is-active{ background:#fff; color:#0b5ed7; border-bottom:1px solid #fff; }
+    #pb-mtabs .pb-mcount{ font-weight:500; color:#666; }
+    html.pb-mobile .card-container, html.pb-mobile #pb-loadbar{ width:auto !important; max-width:none !important; margin-left:8px !important; margin-right:8px !important; }
+    html.pb-mobile .header-container{ padding-bottom:0 !important; }
+    html.pb-mobile .pb-hide-btn-wrapper{ position:static; display:flex; flex-wrap:wrap; justify-content:flex-start; width:auto; margin:10px 0 4px; gap:6px; }
+    html.pb-mobile .pb-hide-btn, html.pb-mobile .pb-link-btn, html.pb-mobile .pb-filter-btn{ font-size:15px !important; padding:6px 12px !important; min-height:2.4em !important; }
+    html.pb-mobile .pb-link-btn svg{ width:16px; height:16px; }
+    html.pb-mobile .card-container :is(div,section):has(> .bottom__left):has(> .bottom__right){ display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:flex-end !important; justify-content:space-between !important; gap:8px; }
+    html.pb-mobile .card-container .bottom__left{ flex:1 1 auto !important; min-width:0 !important; width:auto !important; }
+    html.pb-mobile .card-container .bottom__right{ flex:0 0 auto !important; width:auto !important; margin:0 !important; }
+    html.pb-mobile .pb-feature-save-job button, html.pb-mobile .save-button, html.pb-mobile .save-button-text, html.pb-mobile .pb-feature-save-job a{ font-size:16px !important; padding:4px 8px !important; min-height:2.2em !important; }
+    html.pb-mobile #pb-tools{ position:static; width:auto; max-height:none; margin:8px; }
+    html.pb-mobile #pb-tools.pb-tools-start{ margin:8px; }
+    html.pb-mobile #pb-top-row{ grid-template-columns:minmax(0,1fr); }
+    html.pb-mobile #pb-top-row > *{ grid-column:1 / -1 !important; grid-row:auto !important; margin-left:0 !important; justify-self:start; }
+    html.pb-mobile #pb-tool-buttons{ flex-wrap:wrap; }
+    html.pb-mobile #pb-tool-buttons .pb-tb-btn{ font-size:14px; padding:.6em .9em; }
+    html.pb-mobile #pb-donate-btn{ font-size:13px !important; }
+    html.pb-mobile header .header-nav .container{ max-width:none !important; }
+    html.pb-mobile pb-feature-search .input-container, html.pb-mobile pb-section-search-input{ max-width:none !important; }
+    html.pb-mobile .pb-sort-moved{ max-width:none !important; }
+    html.pb-mobile #pb-preview{ left:0; top:46px; border-left:0; box-shadow:none; overscroll-behavior:contain; }
+    html.pb-mobile.pb-m-search #pb-preview{ display:none !important; }
+    html.pb-mobile #pb-preview #pb-tabs, html.pb-mobile #pb-preview .pbp-slot{ display:none !important; }
+    html.pb-mobile #pb-preview:not([data-ext]) #pb-preview-header{ display:none; }
+    html.pb-mobile #pb-preview[data-ad="none"] #pb-welcome .pbw-in{ display:none; }
+    html.pb-mobile #pb-welcome::before{ content:"Ingen annons vald än. Gå till fliken Sök och tryck på en annons, så visas den här."; display:block; padding:28px 8px; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:#333; }
+    html.pb-mobile #pb-kart-edge{ display:none !important; }
+    html.pb-mobile #pb-tagask{ left:8px; right:8px; width:auto; bottom:8px; }
+    html.pb-mobile #pb-notice{ left:8px; right:8px; bottom:8px; max-width:none; }
+  `;
+  document.documentElement.appendChild(Object.assign(document.createElement('style'), { textContent: mcss }));
 
   /* ================= HELPERS ================= */
   const getCards = () => [...document.querySelectorAll('.card-container')];
@@ -443,6 +483,7 @@
     }
     PBW.build();
     updateKartLabels(); updateEdge();
+    if (isMobile()) setMTab(mTab);
   }
   // Platsbankens egna "Sökningar"/"Sparade"-knappar flyttas in i panelen medan den är öppen
   const movedMenus = [];
@@ -465,11 +506,12 @@
     const txt = kartCount ? '(' + kartCount + ')' : '';
     if (panel) { const c = panel.querySelector('.pb-count'); if (c) c.textContent = txt; }
     if (edgeTab) edgeTab.textContent = 'Kartotek ' + txt;
+    if (mBar) { const c = mBar.querySelector('.pb-mcount'); if (c) c.textContent = txt; }
     requestAnimationFrame(() => PBW.place());
   }
   function updateEdge(){
     if (!edgeTab) return;
-    edgeTab.style.display = (KB() && !(panel && panel.classList.contains('pb-open'))) ? 'block' : 'none';
+    edgeTab.style.display = (KB() && !isMobile() && !(panel && panel.classList.contains('pb-open'))) ? 'block' : 'none';
   }
 
   /* ---------- Välkomstvy (när ingen annons visas) ---------- */
@@ -523,13 +565,59 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     }
     if (tab === 'kartotek') {
-      if (!kartCtrl) kartCtrl = KB().mount(kartHost, { openAd: (url, t) => openPreview(url, t), getSaved: readSaved });
+      if (!kartCtrl) kartCtrl = KB().mount(kartHost, { openAd: (url, t) => openPreview(url, t), getSaved: readSaved, unsave: unsaveAds });
       requestAnimationFrame(() => kartCtrl && kartCtrl.onShow());
     }
     requestAnimationFrame(() => PBW.place());
   }
+  /* ---------- Mobilläge: flikarna Sök / Annons / Kartotek ---------- */
+  // Mobilläge: smal skärm, eller en pekskärm (telefon) i liggande läge
+  const mql = window.matchMedia ? window.matchMedia('(max-width: 800px)') : null;
+  const mqlLand = window.matchMedia ? window.matchMedia('(pointer: coarse) and (max-height: 600px)') : null;
+  const isMobile = () => {
+    return !!((mql && mql.matches) || (mqlLand && mqlLand.matches));
+  };
+  let mTab = 'search', mBar = null;
+  function ensureMobileBar(){
+    if (mBar && document.body.contains(mBar)) return;
+    mBar = document.createElement('div'); mBar.id = 'pb-mtabs'; mBar.setAttribute('role', 'tablist');
+    mBar.innerHTML = '<button type="button" role="tab" data-m="search">Sök</button><button type="button" role="tab" data-m="ad">Annons</button><button type="button" role="tab" data-m="kart">Kartotek <span class="pb-mcount"></span></button>';
+    mBar.addEventListener('click', (e) => { const b = e.target.closest('button[data-m]'); if (b) setMTab(b.dataset.m); });
+    document.body.appendChild(mBar);
+    updateKartLabels();
+  }
+  function setMTab(t){
+    if (!isMobile()) return;
+    ensurePanel(); ensureMobileBar();
+    if (t === 'kart' && !KB()) t = 'ad';
+    mTab = t;
+    const h = document.documentElement;
+    h.classList.add('pb-mobile');
+    h.classList.toggle('pb-m-search', t === 'search');
+    h.classList.toggle('pb-m-ad', t === 'ad');
+    h.classList.toggle('pb-m-kart', t === 'kart');
+    for (const b of mBar.querySelectorAll('button[data-m]')) {
+      const on = b.dataset.m === t;
+      b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    if (h.classList.contains('pb-panel-open')) { h.classList.remove('pb-panel-open'); restoreNativeMenus(); }
+    if (t !== 'search') { panel.classList.add('pb-open'); setTab(t === 'kart' ? 'kartotek' : 'ad'); }
+    updateEdge();
+  }
+  function applyMode(){
+    if (!panel) return;
+    const h = document.documentElement;
+    if (isMobile()) { setMTab(mTab); return; }
+    h.classList.remove('pb-mobile', 'pb-m-search', 'pb-m-ad', 'pb-m-kart');
+    if (mBar) { mBar.remove(); mBar = null; }
+    panel.classList.remove('pb-open');
+    openPanel(activeTab);
+  }
+  for (const q of [mql, mqlLand]) { if (q) { if (q.addEventListener) q.addEventListener('change', applyMode); else if (q.addListener) q.addListener(applyMode); } }
+
   function openPanel(tab){
     ensurePanel();
+    if (isMobile()) { setMTab(tab === 'kartotek' ? 'kart' : 'ad'); return; }
     panel.classList.add('pb-open');
     document.documentElement.classList.add('pb-panel-open');
     adoptNativeMenus();
@@ -582,6 +670,32 @@
   // "Ansökt" lagras av Platsbanken i en egen lista med annons-id (inte på de sparade annonserna)
   function readApplied(){
     try { const a = JSON.parse(localStorage.getItem('platsbanken.appliedJobs') || '[]'); return Array.isArray(a) ? a.map(String) : []; } catch { return []; }
+  }
+  // Annonser som användaren tagit bort ur kartoteket: tas bort ur Platsbankens favoriter
+  function unsaveAds(adIds){
+    const ids = (adIds || []).map(String).filter(Boolean);
+    if (!ids.length) return;
+    for (const id of ids) {
+      // finns annonsen i listan på sidan klickar vi på Platsbankens egen spara-knapp, så att sidan själv tar bort den
+      try {
+        const a = document.querySelector('a[href*="/platsbanken/annonser/' + id + '"]');
+        const card = a && a.closest('.card-container');
+        const b = card && card.querySelector(SAVE_BTN_SEL);
+        if (b && saveState(b) === true) b.click();
+      } catch {}
+    }
+    // och direkt i den sparade listan (efter en stund, så att sidans egen skrivning hunnit före)
+    const drop = () => {
+      try {
+        const raw = localStorage.getItem('platsbanken.savedAds'); if (!raw) return;
+        const a = JSON.parse(raw); if (!Array.isArray(a)) return;
+        const b = a.filter(x => !(x && ids.indexOf(String(x.id)) >= 0));
+        if (b.length !== a.length) localStorage.setItem('platsbanken.savedAds', JSON.stringify(b));
+      } catch {}
+    };
+    drop();   // direkt, så att knappen "Hämta sparade" inte hinner räkna annonsen
+    const again = () => { drop(); try { kartCtrl && kartCtrl.refreshSaved && kartCtrl.refreshSaved(); } catch {} };
+    setTimeout(again, 400); setTimeout(again, 1500); setTimeout(again, 4000);
   }
   function readSaved(){
     let list = [];
@@ -1179,7 +1293,7 @@
     const possible = Math.max(0, adTotal - adFiltered);
     bar.querySelector('.pb-lb-main').textContent = (adBusy ? 'Hämtar fler annonser … ' : '') + (only
       ? 'Visar ' + nf(shown) + ' dolda och ordfiltrerade annonser (av ' + nf(adTotal) + ' i sökningen)'
-      : 'Visar ' + nf(shown) + ' av ' + nf(adTotal) + ' annonser');
+      : 'Visar ' + nf(Math.max(0, shown - hid)) + ' av ' + nf(adTotal) + ' annonser');
     const extra = [];
     if (adFiltered) extra.push(only ? nf(adFiltered) + ' vanliga annonser hoppas över' : nf(adFiltered) + ' bortfiltrerade av Dölj/filterord');
     if (hid) extra.push(nf(hid) + ' dolda på sidan');
@@ -1926,7 +2040,7 @@
     updateToolbarState();
     ensurePanel();
     // högerfönstret är alltid öppet
-    if (panel && !panel.classList.contains('pb-open')) openPanel(activeTab === 'ad' && !(iframe && iframe.getAttribute('src')) ? 'kartotek' : activeTab);
+    if (panel && !isMobile() && !panel.classList.contains('pb-open')) openPanel(activeTab === 'ad' && !(iframe && iframe.getAttribute('src')) ? 'kartotek' : activeTab);
   }
 
   storeReady.then(() => whenBodyReady(()=>{

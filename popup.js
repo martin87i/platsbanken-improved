@@ -50,6 +50,15 @@
     setTimeout(() => { label.textContent = old; }, 4000);
   });
 
+  // Återställ den dolda Stöd utvecklaren-rutan på Platsbanken
+  const showDonateBtn = document.getElementById('showDonateBtn');
+  (async () => {
+    try { const r = await api.storage.local.get({ pb_hideDonate: false }); if (r && r.pb_hideDonate === true) showDonateBtn.hidden = false; } catch {}
+  })();
+  showDonateBtn.addEventListener('click', async () => {
+    try { await api.storage.local.remove('pb_hideDonate'); showDonateBtn.textContent = 'Klart – ladda om Platsbanken'; showDonateBtn.disabled = true; } catch {}
+  });
+
   // Donera-knappen
   donateBtn.addEventListener('click', () => {
     window.open('https://buymeacoffee.com/lowkeylokee', '_blank', 'noopener');
