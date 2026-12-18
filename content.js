@@ -384,19 +384,42 @@
     #pb-mtabs button.is-active{ background:#fff; color:#0b5ed7; border-bottom:1px solid #fff; }
     #pb-mtabs .pb-mcount{ font-weight:500; color:#666; }
     html.pb-mobile .card-container, html.pb-mobile #pb-loadbar{ width:auto !important; max-width:none !important; margin-left:8px !important; margin-right:8px !important; }
-    html.pb-mobile .header-container{ padding-bottom:0 !important; }
+    html.pb-mobile .header-container{ padding-bottom:0 !important; padding-right:0 !important; }
     html.pb-mobile .pb-hide-btn-wrapper{ position:static; display:flex; flex-wrap:wrap; justify-content:flex-start; width:auto; margin:10px 0 4px; gap:6px; }
     html.pb-mobile .pb-hide-btn, html.pb-mobile .pb-link-btn, html.pb-mobile .pb-filter-btn{ font-size:15px !important; padding:6px 12px !important; min-height:2.4em !important; }
     html.pb-mobile .pb-link-btn svg{ width:16px; height:16px; }
+    html.pb-mobile .pb-hide-btn-wrapper{ width:100%; box-sizing:border-box; }
+    html.pb-mobile .pb-hide-btn, html.pb-mobile .pb-link-btn, html.pb-mobile .pb-filter-btn{ flex:1 1 auto; justify-content:center; }
     html.pb-mobile .card-container :is(div,section):has(> .bottom__left):has(> .bottom__right){ display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:flex-end !important; justify-content:space-between !important; gap:8px; }
     html.pb-mobile .card-container .bottom__left{ flex:1 1 auto !important; min-width:0 !important; width:auto !important; }
     html.pb-mobile .card-container .bottom__right{ flex:0 0 auto !important; width:auto !important; margin:0 !important; }
     html.pb-mobile .pb-feature-save-job button, html.pb-mobile .save-button, html.pb-mobile .save-button-text, html.pb-mobile .pb-feature-save-job a{ font-size:16px !important; padding:4px 8px !important; min-height:2.2em !important; }
     html.pb-mobile #pb-tools{ position:static; width:auto; max-height:none; margin:8px; }
     html.pb-mobile #pb-tools.pb-tools-start{ margin:8px; }
-    html.pb-mobile #pb-top-row{ grid-template-columns:minmax(0,1fr); }
-    html.pb-mobile #pb-top-row > *{ grid-column:1 / -1 !important; grid-row:auto !important; margin-left:0 !important; justify-self:start; }
-    html.pb-mobile #pb-tool-buttons{ flex-wrap:wrap; }
+    html.pb-mobile #pb-top-row{ grid-template-columns:auto minmax(0,1fr); column-gap:8px; }
+    html.pb-mobile #pb-top-row > *{ margin-left:0 !important; }
+    html.pb-mobile #pb-tool-buttons{ grid-column:1; grid-row:1; display:grid; grid-template-columns:repeat(2,auto); justify-content:start; gap:6px; }
+    html.pb-mobile #pb-donate-row{ grid-column:2; grid-row:1; justify-self:stretch; align-self:start; }
+    html.pb-mobile #pb-donate-btn{ white-space:normal; text-align:center; }
+    html.pb-mobile #pb-hide-donate-wrap{ white-space:normal; font-size:10.5px; }
+    html.pb-mobile #pbp-tb-slot{ grid-column:1 / -1; grid-row:2; justify-self:start; }
+    html.pb-mobile #pb-top-row:has(#pb-donate-row[style*="none"]){ grid-template-columns:minmax(0,1fr); }
+    html.pb-mobile #pb-top-row:has(#pb-donate-row[style*="none"]) #pb-tool-buttons{ grid-column:1 / -1; grid-template-columns:repeat(4,minmax(0,auto)); justify-content:space-between; gap:4px; }
+    html.pb-mobile #pb-top-row:has(#pb-donate-row[style*="none"]) #pb-tool-buttons .pb-tb-btn{ font-size:13px; padding:.6em .55em; }
+    @media (max-width:340px){
+      html.pb-mobile #pb-top-row{ column-gap:6px; }
+      html.pb-mobile #pb-tool-buttons{ gap:5px; }
+      html.pb-mobile .pb-hide-btn-wrapper{ flex-wrap:nowrap; gap:4px; }
+      html.pb-mobile .pb-hide-btn, html.pb-mobile .pb-link-btn, html.pb-mobile .pb-filter-btn{ font-size:13px !important; padding:6px 8px !important; flex:1 1 auto; min-width:0; white-space:nowrap; }
+      html.pb-mobile .pb-link-btn svg{ width:14px; height:14px; }
+      html.pb-mobile #pb-tool-buttons .pb-tb-btn{ font-size:11px; padding:.5em .4em; }
+      html.pb-mobile #pb-donate-row{ min-width:0; padding:4px; overflow:hidden; box-sizing:border-box; }
+      html.pb-mobile #pb-donate-btn{ font-size:8.5px !important; padding:.3em .1em !important; line-height:1.15; min-height:0 !important; }
+      html.pb-mobile #pb-hide-donate-wrap{ font-size:8.5px; gap:2px; }
+      html.pb-mobile #pb-top-row:has(#pb-donate-row[style*="none"]) #pb-tool-buttons{ display:flex; flex-wrap:nowrap; justify-content:space-between; width:100%; box-sizing:border-box; }
+      html.pb-mobile #pb-top-row:has(#pb-donate-row[style*="none"]) #pb-tool-buttons{ gap:2px; }
+      html.pb-mobile #pb-top-row:has(#pb-donate-row[style*="none"]) #pb-tool-buttons .pb-tb-btn{ font-size:11.5px; padding:.55em .5em; flex:0 0 auto; }
+    }
     html.pb-mobile #pb-tool-buttons .pb-tb-btn{ font-size:14px; padding:.6em .9em; }
     html.pb-mobile #pb-donate-btn{ font-size:13px !important; }
     html.pb-mobile header .header-nav .container{ max-width:none !important; }
@@ -706,6 +729,8 @@
   // Fångar sparande/borttag/ansökt även från "sparade annonser"-rutan i sidhuvudet.
   // Stora ändringar på en gång (t.ex. utloggning som tömmer listan) ignoreras, så inga kort försvinner av misstag.
   let savedSnap = null;
+  // Kartotekets eget val av Ansökt vinner i 20 s: om Platsbanken skriver tillbaka något annat sätts valet om igen (högst 2 ggr), så kortet inte pendlar
+  const ownApplied = new Map();
   function pollSaved(){
     const K = KB(); if (!K) return;
     const map = new Map(readSaved().map(x => [String(x.id), x]));
@@ -714,7 +739,13 @@
       const removed = [...savedSnap.keys()].filter(i => !map.has(i));
       if (added.length && added.length <= 2) added.forEach(i => handleSaveChange(i, true, null, map.get(i)));
       if (removed.length === 1) handleSaveChange(removed[0], false, null);
-      map.forEach((it, i) => { const o = savedSnap.get(i); if (o && !!o.isApplied !== !!it.isApplied) K.setApplied(i, !!it.isApplied); });
+      map.forEach((it, i) => {
+        const o = savedSnap.get(i);
+        if (!o || !!o.isApplied === !!it.isApplied) return;
+        const own = ownApplied.get(i);
+        if (own && Date.now() - own.t < 20000 && !!it.isApplied !== own.v) { if (own.n < 2) { own.n++; setPbApplied(i, own.v); } return; }
+        K.setApplied(i, !!it.isApplied);
+      });
     }
     savedSnap = map;
   }
@@ -761,7 +792,7 @@
     K.subscribe((m) => {
       const cur = new Map();
       for (const c of m.values()) if (c && c.adId) cur.set(String(c.adId), !!c.applied);
-      if (appliedPrev) for (const [id, v] of cur) if (appliedPrev.has(id) && appliedPrev.get(id) !== v) setPbApplied(id, v);
+      if (appliedPrev) for (const [id, v] of cur) if (appliedPrev.has(id) && appliedPrev.get(id) !== v) { const o = ownApplied.get(id); if (!o || o.v !== v) ownApplied.set(id, { v, t: Date.now(), n: 0 }); setPbApplied(id, v); }
       appliedPrev = cur;
     });
   }

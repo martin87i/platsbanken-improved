@@ -20,7 +20,10 @@
   function autoMonth() {
     const fd = formDate();
     if (fd && /^\d{4}-\d{2}/.test(fd.getAttribute('min') || '')) return fd.getAttribute('min').slice(0, 7);
-    const t = new Date(); return monthKey(new Date(t.getFullYear(), t.getMonth() - 1, 1));
+    const t = new Date(), prev = monthKey(new Date(t.getFullYear(), t.getMonth() - 1, 1)), cur = monthKey(t);
+    // Utan öppet formulär: förra månaden, men finns inga ansökta jobb där och några denna månad visas denna månad
+    const has = (k) => cards.some((c) => c && !c.example && typeof c.applied === 'string' && c.applied.slice(0, 7) === k);
+    return (!has(prev) && has(cur)) ? cur : prev;
   }
 
   /* ---------- data ---------- */
@@ -110,7 +113,7 @@
   const CSS = ':host{all:initial}*{box-sizing:border-box}.p{position:fixed;right:16px;top:90px;width:340px;max-height:72vh;display:flex;flex-direction:column;background:#fff;color:#1b2330;border:1px solid #cdd5df;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.2);font:13px/1.35 "Open Sans",system-ui,sans-serif;z-index:2147483000}'
     + '.h{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#0b2b66;color:#fff;border-radius:9px 9px 0 0;cursor:pointer;font-weight:600}.h span{flex:1}.b{overflow:auto;padding:10px 12px}'
     + 'select{font:inherit;padding:3px 6px;margin:0 0 8px}.m{margin:0 0 8px;padding:7px 9px;background:#e8f1fb;border-radius:6px}.r{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid #e3e8ee}'
-    + '.r .t{flex:1;min-width:0}.r b{display:block;overflow-wrap:anywhere}.r small{color:#55616f;display:block;overflow-wrap:anywhere}.r.d{opacity:.6}.k{font-size:11px;color:#1a7a3a;font-weight:600}'
+    + '.r .t{flex:1;min-width:0}.r b{display:block;overflow-wrap:anywhere}.r small{color:#55616f;display:block;overflow-wrap:anywhere}.r.d .t{opacity:.6}.k{font-size:11px;color:#1a7a3a;font-weight:600}'
     + '.p.m{left:10px;right:10px;top:10px;bottom:auto;width:auto;max-height:46vh;border-radius:14px}.p.m .h{border-radius:13px 13px 0 0;padding:12px 14px}.p.m button{padding:7px 12px}.p.m .pk{max-height:30vh}.p.m select{padding:6px}'
     + 'button{font:inherit;cursor:pointer;border:1px solid #0b2b66;background:#0b2b66;color:#fff;border-radius:6px;padding:3px 9px}button.s{background:#fff;color:#0b2b66}button:disabled{opacity:.5;cursor:default}.f{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}.e{color:#55616f}';
   function ensureHost() {

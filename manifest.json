@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "description": "__MSG_extDescription__",
   "default_locale": "sv",
-  "version": "2.71.5",
+  "version": "2.71.6",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
